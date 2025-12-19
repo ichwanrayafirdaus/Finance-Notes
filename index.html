@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Notes - Pencatatan Keuangan</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --bg-light: #f8fafc;
+            --text-dark: #1e293b;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .auth-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .auth-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .auth-body {
+            padding: 30px;
+        }
+        
+        .app-container {
+            background: var(--bg-light);
+            min-height: 100vh;
+            display: none;
+        }
+        
+        .navbar-custom {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .card-custom:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-income {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        
+        .stat-expense {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 10px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(37, 99, 235, 0.4);
+        }
+        
+        .transaction-item {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 4px solid;
+            transition: all 0.3s;
+        }
+        
+        .transaction-item:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+        
+        .transaction-income {
+            border-left-color: #10b981;
+        }
+        
+        .transaction-expense {
+            border-left-color: #ef4444;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
+        }
+        
+        .badge-custom {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        
+        @media (max-width: 768px) {
+            .auth-card {
+                margin: 10px;
+            }
+            
+            .stat-card {
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Halaman Login -->
+    <div id="loginPage" class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <i class="fas fa-wallet fa-3x mb-3"></i>
+                <h2>Finance Notes</h2>
+                <p class="mb-0">Kelola Keuangan Anda dengan Mudah</p>
+            </div>
+            <div class="auth-body">
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="loginEmail" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" id="loginPassword" required>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="rememberMe">
+                        <label class="form-check-label" for="rememberMe">Ingat Saya</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary-custom w-100 mb-3">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                    <div class="text-center">
+                        <p>Belum punya akun? <a href="#" id="showRegister">Daftar di sini</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Halaman Register -->
+    <div id="registerPage" class="auth-container" style="display: none;">
+        <div class="auth-card">
+            <div class="auth-header">
+                <i class="fas fa-user-plus fa-3x mb-3"></i>
+                <h2>Daftar Akun</h2>
+                <p class="mb-0">Mulai Kelola Keuangan Anda</p>
+            </div>
+            <div class="auth-body">
+                <form id="registerForm">
+                    <div class="mb-3">
+                        <label class="form-label">Nama Lengkap</label>
+                        <input type="text" class="form-control" id="registerName" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="registerEmail" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password (Min. 6 karakter)</label>
+                        <input type="password" class="form-control" id="registerPassword" required minlength="6">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Konfirmasi Password</label>
+                        <input type="password" class="form-control" id="registerPasswordConfirm" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary-custom w-100 mb-3">
+                        <i class="fas fa-user-check"></i> Daftar
+                    </button>
+                    <div class="text-center">
+                        <p>Sudah punya akun? <a href="#" id="showLogin">Login di sini</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aplikasi Utama -->
+    <div id="appContainer" class="app-container">
+        <!-- Navbar -->
+        <nav class="navbar navbar-custom navbar-dark">
+            <div class="container-fluid">
+                <span class="navbar-brand">
+                    <i class="fas fa-wallet"></i> Finance Notes
+                </span>
+                <div class="d-flex align-items-center">
+                    <span class="text-white me-3" id="userNameDisplay"></span>
+                    <button class="btn btn-outline-light btn-sm" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Konten Utama -->
+        <div class="container py-4">
+            <!-- Statistik Cards -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="stat-card stat-income">
+                        <h6><i class="fas fa-arrow-up"></i> Total Pemasukan</h6>
+                        <h3 id="totalIncome">Rp 0</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card stat-expense">
+                        <h6><i class="fas fa-arrow-down"></i> Total Pengeluaran</h6>
+                        <h3 id="totalExpense">Rp 0</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <h6><i class="fas fa-piggy-bank"></i> Saldo</h6>
+                        <h3 id="balance">Rp 0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Form Tambah Transaksi -->
+                <div class="col-lg-4 mb-4">
+                    <div class="card card-custom">
+                        <div class="card-body">
+                            <h5 class="card-title mb-4">
+                                <i class="fas fa-plus-circle"></i> Tambah Transaksi
+                            </h5>
+                            <form id="transactionForm">
+                                <div class="mb-3">
+                                    <label class="form-label">Jenis</label>
+                                    <select class="form-select" id="transactionType" required>
+                                        <option value="income">Pemasukan</option>
+                                        <option value="expense">Pengeluaran</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Kategori</label>
+                                    <select class="form-select" id="transactionCategory" required>
+                                        <option value="Gaji">Gaji</option>
+                                        <option value="Bonus">Bonus</option>
+                                        <option value="Investasi">Investasi</option>
+                                        <option value="Makanan">Makanan</option>
+                                        <option value="Transport">Transport</option>
+                                        <option value="Belanja">Belanja</option>
+                                        <option value="Hiburan">Hiburan</option>
+                                        <option value="Tagihan">Tagihan</option>
+                                        <option value="Lainnya">Lainnya</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Jumlah (Rp)</label>
+                                    <input type="number" class="form-control" id="transactionAmount" required min="0">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Keterangan</label>
+                                    <input type="text" class="form-control" id="transactionNote" placeholder="Opsional">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Tanggal</label>
+                                    <input type="date" class="form-control" id="transactionDate" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary-custom w-100">
+                                    <i class="fas fa-save"></i> Simpan
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daftar Transaksi -->
+                <div class="col-lg-8">
+                    <div class="card card-custom">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-list"></i> Riwayat Transaksi
+                                </h5>
+                                <select class="form-select w-auto" id="filterMonth">
+                                    <option value="all">Semua Bulan</option>
+                                </select>
+                            </div>
+                            <div id="transactionList"></div>
+                        </div>
+                    </div>
+
+                    <!-- Rekap Bulanan -->
+                    <div class="card card-custom mt-4">
+                        <div class="card-body">
+                            <h5 class="card-title mb-4">
+                                <i class="fas fa-chart-bar"></i> Rekap Bulanan
+                            </h5>
+                            <div id="monthlyRecap"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simple hash function
+        function simpleHash(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                const char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return hash.toString(36);
+        }
+
+        // Auth Functions
+        function register(name, email, password) {
+            let users = JSON.parse(localStorage.getItem('financeUsers') || '[]');
+            
+            if (users.find(u => u.email === email)) {
+                alert('Email sudah terdaftar!');
+                return false;
+            }
+            
+            users.push({
+                name: name,
+                email: email,
+                password: simpleHash(password),
+                createdAt: new Date().toISOString()
+            });
+            
+            localStorage.setItem('financeUsers', JSON.stringify(users));
+            return true;
+        }
+
+        function login(email, password, remember) {
+            const users = JSON.parse(localStorage.getItem('financeUsers') || '[]');
+            const user = users.find(u => u.email === email && u.password === simpleHash(password));
+            
+            if (user) {
+                const session = {
+                    email: user.email,
+                    name: user.name,
+                    loginTime: new Date().toISOString()
+                };
+                
+                if (remember) {
+                    localStorage.setItem('financeSession', JSON.stringify(session));
+                } else {
+                    sessionStorage.setItem('financeSession', JSON.stringify(session));
+                }
+                
+                return user;
+            }
+            
+            return null;
+        }
+
+        function checkSession() {
+            const session = localStorage.getItem('financeSession') || sessionStorage.getItem('financeSession');
+            if (session) {
+                return JSON.parse(session);
+            }
+            return null;
+        }
+
+        function logout() {
+            localStorage.removeItem('financeSession');
+            sessionStorage.removeItem('financeSession');
+            showLoginPage();
+        }
+
+        // Page Navigation
+        function showLoginPage() {
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('registerPage').style.display = 'none';
+            document.getElementById('appContainer').style.display = 'none';
+        }
+
+        function showRegisterPage() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('registerPage').style.display = 'flex';
+            document.getElementById('appContainer').style.display = 'none';
+        }
+
+        function showApp(user) {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('registerPage').style.display = 'none';
+            document.getElementById('appContainer').style.display = 'block';
+            document.getElementById('userNameDisplay').textContent = user.name;
+            loadTransactions();
+            updateStats();
+            generateMonthFilter();
+        }
+
+        // Transaction Functions
+        function getTransactions() {
+            const session = checkSession();
+            if (!session) return [];
+            
+            const key = `transactions_${session.email}`;
+            return JSON.parse(localStorage.getItem(key) || '[]');
+        }
+
+        function saveTransaction(transaction) {
+            const session = checkSession();
+            if (!session) return;
+            
+            const key = `transactions_${session.email}`;
+            const transactions = getTransactions();
+            transactions.push({
+                ...transaction,
+                id: Date.now(),
+                createdAt: new Date().toISOString()
+            });
+            localStorage.setItem(key, JSON.stringify(transactions));
+        }
+
+        function deleteTransaction(id) {
+            const session = checkSession();
+            if (!session) return;
+            
+            const key = `transactions_${session.email}`;
+            let transactions = getTransactions();
+            transactions = transactions.filter(t => t.id !== id);
+            localStorage.setItem(key, JSON.stringify(transactions));
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(amount);
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+
+        function loadTransactions() {
+            const transactions = getTransactions();
+            const filterMonth = document.getElementById('filterMonth').value;
+            const transactionList = document.getElementById('transactionList');
+            
+            let filtered = transactions;
+            if (filterMonth !== 'all') {
+                filtered = transactions.filter(t => {
+                    const date = new Date(t.date);
+                    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}` === filterMonth;
+                });
+            }
+            
+            filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            if (filtered.length === 0) {
+                transactionList.innerHTML = '<p class="text-center text-muted">Belum ada transaksi</p>';
+                return;
+            }
+            
+            transactionList.innerHTML = filtered.map(t => `
+                <div class="transaction-item transaction-${t.type}">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <h6 class="mb-1">
+                                <i class="fas fa-${t.type === 'income' ? 'arrow-up text-success' : 'arrow-down text-danger'}"></i>
+                                ${t.category}
+                            </h6>
+                            <p class="mb-1 text-muted small">${t.note || '-'}</p>
+                            <small class="text-muted">
+                                <i class="fas fa-calendar"></i> ${formatDate(t.date)}
+                            </small>
+                        </div>
+                        <div class="text-end">
+                            <h5 class="mb-2 ${t.type === 'income' ? 'text-success' : 'text-danger'}">
+                                ${t.type === 'income' ? '+' : '-'} ${formatCurrency(t.amount)}
+                            </h5>
+                            <button class="btn btn-sm btn-outline-danger" onclick="handleDelete(${t.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function updateStats() {
+            const transactions = getTransactions();
+            const income = transactions.filter(t => t.type === 'income').reduce((sum, t) => sum + t.amount, 0);
+            const expense = transactions.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amount, 0);
+            const balance = income - expense;
+            
+            document.getElementById('totalIncome').textContent = formatCurrency(income);
+            document.getElementById('totalExpense').textContent = formatCurrency(expense);
+            document.getElementById('balance').textContent = formatCurrency(balance);
+            
+            updateMonthlyRecap();
+        }
+
+        function generateMonthFilter() {
+            const transactions = getTransactions();
+            const months = new Set();
+            
+            transactions.forEach(t => {
+                const date = new Date(t.date);
+                const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+                months.add(monthKey);
+            });
+            
+            const sortedMonths = Array.from(months).sort().reverse();
+            const filterSelect = document.getElementById('filterMonth');
+            
+            filterSelect.innerHTML = '<option value="all">Semua Bulan</option>' +
+                sortedMonths.map(m => {
+                    const [year, month] = m.split('-');
+                    const date = new Date(year, month - 1);
+                    const monthName = date.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+                    return `<option value="${m}">${monthName}</option>`;
+                }).join('');
+        }
+
+        function updateMonthlyRecap() {
+            const transactions = getTransactions();
+            const monthlyData = {};
+            
+            transactions.forEach(t => {
+                const date = new Date(t.date);
+                const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+                
+                if (!monthlyData[monthKey]) {
+                    monthlyData[monthKey] = { income: 0, expense: 0 };
+                }
+                
+                if (t.type === 'income') {
+                    monthlyData[monthKey].income += t.amount;
+                } else {
+                    monthlyData[monthKey].expense += t.amount;
+                }
+            });
+            
+            const sortedMonths = Object.keys(monthlyData).sort().reverse();
+            const recapHtml = sortedMonths.map(m => {
+                const [year, month] = m.split('-');
+                const date = new Date(year, month - 1);
+                const monthName = date.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+                const data = monthlyData[m];
+                const balance = data.income - data.expense;
+                
+                return `
+                    <div class="border-bottom pb-3 mb-3">
+                        <h6>${monthName}</h6>
+                        <div class="row">
+                            <div class="col-4">
+                                <small class="text-muted">Pemasukan</small>
+                                <p class="text-success fw-bold mb-0">${formatCurrency(data.income)}</p>
+                            </div>
+                            <div class="col-4">
+                                <small class="text-muted">Pengeluaran</small>
+                                <p class="text-danger fw-bold mb-0">${formatCurrency(data.expense)}</p>
+                            </div>
+                            <div class="col-4">
+                                <small class="text-muted">Saldo</small>
+                                <p class="fw-bold mb-0 ${balance >= 0 ? 'text-success' : 'text-danger'}">
+                                    ${formatCurrency(balance)}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            document.getElementById('monthlyRecap').innerHTML = recapHtml || '<p class="text-muted">Belum ada data</p>';
+        }
+
+        function handleDelete(id) {
+            if (confirm('Hapus transaksi ini?')) {
+                deleteTransaction(id);
+                loadTransactions();
+                updateStats();
+                generateMonthFilter();
+            }
+        }
+
+        // Event Listeners
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('registerName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const passwordConfirm = document.getElementById('registerPasswordConfirm').value;
+            
+            if (password !== passwordConfirm) {
+                alert('Password tidak cocok!');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password minimal 6 karakter!');
+                return;
+            }
+            
+            if (register(name, email, password)) {
+                alert('Registrasi berhasil! Silakan login.');
+                showLoginPage();
+                this.reset();
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const remember = document.getElementById('rememberMe').checked;
+            
+            const user = login(email, password, remember);
+            
+            if (user) {
+                showApp(user);
+                this.reset();
+            } else {
+                alert('Email atau password salah!');
+            }
+        });
+
+        document.getElementById('transactionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const transaction = {
+                type: document.getElementById('transactionType').value,
+                category: document.getElementById('transactionCategory').value,
+                amount: parseFloat(document.getElementById('transactionAmount').value),
+                note: document.getElementById('transactionNote').value.trim(),
+                date: document.getElementById('transactionDate').value
+            };
+            
+            saveTransaction(transaction);
+            loadTransactions();
+            updateStats();
+            generateMonthFilter();
+            this.reset();
+            document.getElementById('transactionDate').valueAsDate = new Date();
+            
+            alert('Transaksi berhasil disimpan!');
+        });
+
+        document.getElementById('filterMonth').addEventListener('change', loadTransactions);
+        
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            if (confirm('Yakin ingin logout?')) {
+                logout();
+            }
+        });
+
+        document.getElementById('showRegister').addEventListener('click', function(e) {
+            e.preventDefault();
+            showRegisterPage();
+        });
+
+        document.getElementById('showLogin').addEventListener('click', function(e) {
+            e.preventDefault();
+            showLoginPage();
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            const session = checkSession();
+            
+            if (session) {
+                showApp(session);
+            } else {
+                showLoginPage();
+            }
+            
+            // Set default date to today
+            document.getElementById('transactionDate').valueAsDate = new Date();
+        });
+    </script>
+</body>
+</html>
